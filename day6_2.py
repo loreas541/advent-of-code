@@ -1,6 +1,11 @@
 import networkx as nx
 import numpy as np
 
+"""
+We start from a network that forms a square, based on this information we can find the corners by looking for edges with 2 edges. 2 of these corners can be used to
+pinpoint the location of an id by finding the shortest path between this id and the 2 corners. We do this for 3 ids and calculate the coordinates on an original grid 
+where top left is coordinate (0,0). Then the rotation and translation to get to the unknown grid needs to be calculated
+"""
 def find_id(size, tldist, trdist):
     grid = np.zeros((size,size))
     for i in range(size):
